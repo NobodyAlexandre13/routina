@@ -1,65 +1,63 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
-
-import '@/global.css';
-
-import { Platform } from 'react-native';
-
-export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+export const theme = {
+  colors: {
+    background: '#EEF1F6', // fundo das telas
+    surface: '#FFFFFF', // cartões e campos
+    ink: '#14213D', // texto principal e botão escuro
+    inkBtn: '#002168',
+    inkMuted: '#4A5578', // horas, legendas, texto secundário
+    border: '#9AA5C0', // contornos de campos e blocos livres
+    primary: '#1D4ED8', // tarefa em curso, botão principal, alerta de início
+    success: '#0F5E57', // alerta de fim
+    onPrimary: '#FFFFFF', // texto sobre primary, success e ink
   },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
-} as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
-
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+  fonts: {
+    regular: 'BricolageGrotesque_400Regular',
+    semibold: 'BricolageGrotesque_600SemiBold',
+    extrabold: 'BricolageGrotesque_800ExtraBold',
+    medium: 'BricolageGrotesque_500Medium'
+    
   },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
 
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
-} as const;
+  fontSizes: {
+    caption: 13, // horas na coluna da agenda
+    small: 14, // detalhes de tarefa, "30 min livres"
+    label: 15, // etiquetas de campos e dias da semana
+    body: 16, // texto de apoio nos alertas
+    button: 17, // texto dos botões
+    bodyLarge: 18, // nome da tarefa, texto dos campos
+    subtitle: 20, // nome da tarefa no alerta
+    heading: 28, // título do alerta
+    title: 30, // título "Nova tarefa"
+    display: 34, // título "Hoje"
+    clock: 112, // hora grande do alerta
+  },
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+  spacing: {
+    xs: 6,
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 24,
+    screenTop: 48,
+    screenBottom: 32,
+  },
+
+  radii: {
+    ssm: 10,
+    sm: 12,
+    md: 14,
+    lg: 16,
+    round: 22, // botões redondos dos dias da semana (44 / 2)
+  },
+
+  sizes: {
+    touchTarget: 44, // mínimo para qualquer toque
+    button: 56,
+    input: 56,
+    hourColumn: 44,
+    screenWidth: 390,
+    screenHeight: 844,
+  }
+
+}

@@ -1,98 +1,84 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Button } from "@/components/Button";
+import { CardAtividade } from "@/components/CardAtividade";
+import { CardPause } from "@/components/CardPause";
+import { theme } from "@/constants/theme";
+import { StyleSheet, Text, View } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
+export default function Home(){
+  return(
+    <View style={style.container}>
+      <Text style={style.titulo}>Hoje</Text>
+      <Text style={style.subTitulo}>Quinta, 17 de Dezembro</Text>
+      <View style={style.areaTask}>
+        <View style={style.areaTextHora}>
+          <Text style={style.textHora}>12:30</Text>
+        </View>
+        
+        <View style={style.areaCard}>
+          <CardAtividade 
+            title="Mexer no sistema salu"
+            horaInital="12:30"
+            horaEnd="15:30"
+            status="Em curso - falta 1h: 30 min"
+          />
+        </View>
+      </View>
+      <View style={style.areaTask}>
+        <View style={style.areaTextHora}>
+          <Text style={style.textHora}>15:30</Text>
+        </View>
+        
+        <View style={style.areaCard}>
+          <CardPause 
+            min="30"
+          />
+        </View>
+      </View>
+      <View style={style.areaButton}>
+        <Button 
+          title="Adicionar Tarefa"
+          onPress={()=>{}}
+        />
+      </View>
+    </View>
+  )
 }
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
+const style = StyleSheet.create({
+  container:{
     flex: 1,
-    justifyContent: 'center',
+    paddingTop: theme.spacing.screenTop,
+    paddingHorizontal: 20,
+    backgroundColor: theme.colors.background
+  },
+  titulo:{
+    fontSize: theme.fontSizes.display,
+    fontFamily: theme.fonts.extrabold,
+    color: theme.colors.ink
+  },
+  subTitulo: {
+    fontSize: theme.fontSizes.bodyLarge,
+    fontFamily: theme.fonts.medium,
+    color: theme.colors.inkMuted,
+    marginTop: -10
+  },
+  areaTask: {
     flexDirection: 'row',
+    gap: '3%',
+    marginTop: theme.spacing.lg
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+  areaCard: {
+    width: '85%',
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  areaTextHora: {
+    width: '12%'
   },
-  title: {
-    textAlign: 'center',
+  textHora: {
+    fontSize: theme.fontSizes.body,
+    fontFamily: theme.fonts.medium,
+    color: theme.colors.inkMuted
   },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
+  areaButton: {
+    bottom: '-40%'
+  }
+})
